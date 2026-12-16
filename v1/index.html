@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luv clean – návrh webu</title>
+<meta name="claude:search" content="Návrh webu pro malou úklidovou firmu Luv clean. Jednostránkový web s ilustrovanou úvodní sekcí, nabídkou služeb, postupem objednání, představením týmu a formulářem pro poptávku úklidu. Růžovo-švestková barevná paleta, svěží a přívětivý styl jako web malé místní služby.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0b17);
+--ink:light-dark(#2a0c24,#fbe9f0);
+--soft:light-dark(#6d4a64,#d9b8cb);
+--pink:light-dark(#ffd3e0,#4a1838);
+--pink2:light-dark(#fff0f5,#26101f);
+--plum:light-dark(#4b1240,#ffb3cb);
+--plumInk:light-dark(#ffffff,#2a0c24);
+--mint:#29c79a;
+--line:light-dark(#f1d4df,#3d1a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--plum);cursor:pointer}
+.btn.main{background:var(--plum);color:var(--plumInk)}
+.btn.ghost{background:transparent;color:var(--plum)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--pink) 92%,transparent);backdrop-filter:blur(8px);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font:800 24px Outfit,sans-serif;text-decoration:none;color:var(--plum)}
+.links{display:flex;gap:22px;font-weight:500}
+.links a{text-decoration:none}
+.links a:hover{color:var(--plum)}
+@media(max-width:760px){.links{display:none}}
+
+/* hero */
+.hero{background:var(--pink);padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);margin:20px 0 28px;max-width:34em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-weight:500;list-style:none;padding:0}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks li::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;flex:none}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:520px;margin:0 auto}}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:36px}
+.card{background:var(--pink2);border-radius:24px;padding:26px}
+.card svg{width:52px;height:52px;margin-bottom:16px}
+.card p{color:var(--soft);margin-top:8px}
+.card .price{margin-top:16px;font:700 18px Outfit,sans-serif;color:var(--plum)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.head p{color:var(--soft);max-width:30em}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+
+/* steps */
+.steps{background:var(--plum);color:var(--plumInk)}
+.steps h2{color:var(--plumInk)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:40px;counter-reset:s}
+.step{border-top:2px solid color-mix(in srgb,var(--plumInk) 35%,transparent);padding-top:18px;counter-increment:s}
+.step::before{content:counter(s);display:block;font:800 56px/1 Outfit,sans-serif;color:var(--pink);margin-bottom:10px}
+.step p{opacity:.85;margin-top:6px}
+
+/* team */
+.team .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.team p{color:var(--soft);margin-top:16px;font-size:17px}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.big b{display:block;font:800 48px/1 Outfit,sans-serif;color:var(--plum)}
+.big span{color:var(--soft);font-size:15px}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.team .wrap{grid-template-columns:1fr}}
+
+/* promise */
+.promise{background:var(--pink2)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 32px;margin-top:32px;list-style:none;padding:0}
+.plist li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.plist li b{display:block;font-family:Outfit,sans-serif;font-size:19px}
+.plist li span{color:var(--soft);font-size:15px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--mint);margin-top:6px}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.contact p{color:var(--soft);margin-top:14px}
+.direct{display:grid;gap:12px;margin-top:28px}
+.direct a,.direct div{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;font-size:17px}
+.direct svg{width:40px;height:40px;flex:none}
+form{background:var(--pink);border-radius:28px;padding:clamp(20px,3vw,36px);display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);cursor:pointer;font-weight:500}
+.chips input:checked+label{background:var(--plum);color:var(--plumInk);border-color:var(--plum)}
+.chips input:focus-visible+label{outline:3px solid var(--mint);outline-offset:2px}
+#ok{display:none;grid-column:1/-1;background:var(--bg);border-radius:16px;padding:16px;font-weight:600}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+footer{background:var(--plum);color:var(--plumInk);padding:32px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .logo{color:var(--plumInk)}
+footer small{opacity:.75;font-size:14px}
+
+.spark{animation:tw 2.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.spark:nth-of-type(2n){animation-delay:1.1s}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26S3 18.5 3 10.5A6 6 0 0 1 15 8a6 6 0 0 1 12 2.5C27 18.5 15 26 15 26z" fill="var(--plum)"/><path d="M20 6l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="var(--mint)"/></svg>
+      Luv clean
+    </a>
+    <div class="links"><a href="#sluzby">Služby</a><a href="#jak">Jak to funguje</a><a href="#tym">Tým</a><a href="#kontakt">Kontakt</a></div>
+    <a class="btn main" href="#kontakt">Objednat úklid</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Uklidíme to s láskou. Vy si užijte volno.</h1>
+      <p class="lead">Jsme nová úklidová firma s pěti spolehlivými a pečlivými holkami. Uklízíme byty, domy i kanceláře. Pravidelně nebo jednorázově.</p>
+      <div class="cta">
+        <a class="btn main" href="#kontakt">Chci nezávaznou nabídku</a>
+        <a class="btn ghost" href="https://wa.me/420602603697">Napsat na WhatsApp</a>
+      </div>
+      <ul class="ticks"><li>Vlastní čisticí prostředky</li><li>Stálá uklízečka u vás</li><li>Odpověď do 24 hodin</li></ul>
+    </div>
+
+    <svg class="art" viewBox="0 0 560 480" role="img" aria-label="Ilustrace: zářivě čistý obývák s kbelíkem, sprejem a mopem">
+      <defs>
+        <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe9ff"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient>
+        <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c4d4"/><stop offset="1" stop-color="#eeb0c5"/></linearGradient>
+        <linearGradient id="bkt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#29c79a"/><stop offset="1" stop-color="#1a9e7a"/></linearGradient>
+        <linearGradient id="bot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8dbe3"/></linearGradient>
+      </defs>
+      <!-- wall -->
+      <rect x="0" y="0" width="560" height="480" rx="36" fill="#fff6f9"/>
+      <!-- window -->
+      <rect x="300" y="46" width="200" height="190" rx="14" fill="#ffffff"/>
+      <rect x="312" y="58" width="176" height="166" rx="8" fill="url(#win)"/>
+      <path d="M312 190 Q360 160 400 180 T488 170 V224 H312z" fill="#a8dcc6"/>
+      <circle cx="450" cy="100" r="22" fill="#fff3b8"/>
+      <rect x="397" y="58" width="6" height="166" fill="#ffffff"/>
+      <rect x="312" y="138" width="176" height="6" fill="#ffffff"/>
+      <path d="M330 72 L370 72 L338 110z" fill="#ffffff" opacity=".7"/>
+      <rect x="290" y="236" width="220" height="12" rx="6" fill="#f3dfe7"/>
+      <!-- plant -->
+      <rect x="446" y="206" width="36" height="32" rx="6" fill="#4b1240"/>
+      <path d="M464 206 C450 180 440 176 434 160 C454 166 462 180 464 206 C466 176 476 164 494 158 C488 178 478 190 464 206z" fill="#29c79a"/>
+      <!-- picture frame -->
+      <rect x="70" y="64" width="150" height="110" rx="10" fill="#4b1240"/>
+      <rect x="80" y="74" width="130" height="90" rx="4" fill="#ffd3e0"/>
+      <path d="M145 140 S108 116 108 98 A14 14 0 0 1 145 92 A14 14 0 0 1 182 98 C182 116 145 140 145 140z" fill="#ff6f9c"/>
+      <!-- floor -->
+      <path d="M0 330 H560 V444 A36 36 0 0 1 524 480 H36 A36 36 0 0 1 0 444z" fill="url(#flr)"/>
+      <path d="M40 360 H300" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+      <path d="M340 410 H520" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".4"/>
+      <!-- sofa -->
+      <ellipse cx="170" cy="338" rx="150" ry="12" fill="#d793ac" opacity=".7"/>
+      <rect x="34" y="226" width="272" height="70" rx="26" fill="#7a2a66"/>
+      <rect x="24" y="268" width="292" height="62" rx="22" fill="#4b1240"/>
+      <rect x="24" y="268" width="292" height="12" rx="6" fill="#6a2059"/>
+      <rect x="60" y="238" width="80" height="44" rx="16" fill="#ffd3e0"/>
+      <rect x="196" y="238" width="80" height="44" rx="16" fill="#29c79a"/>
+      <rect x="40" y="328" width="12" height="14" rx="3" fill="#2a0c24"/>
+      <rect x="288" y="328" width="12" height="14" rx="3" fill="#2a0c24"/>
+      <!-- bucket -->
+      <ellipse cx="398" cy="440" rx="62" ry="10" fill="#d793ac" opacity=".8"/>
+      <path d="M346 360 H450 L440 436 A10 10 0 0 1 430 444 H366 A10 10 0 0 1 356 436z" fill="url(#bkt)"/>
+      <ellipse cx="398" cy="360" rx="52" ry="12" fill="#1a9e7a"/>
+      <ellipse cx="398" cy="360" rx="44" ry="8" fill="#bff5e2"/>
+      <circle cx="380" cy="352" r="12" fill="#ffffff"/><circle cx="398" cy="346" r="15" fill="#ffffff"/><circle cx="418" cy="352" r="11" fill="#ffffff"/>
+      <path d="M352 372 Q398 330 444 372" fill="none" stroke="#2a0c24" stroke-width="4"/>
+      <!-- mop -->
+      <rect x="470" y="208" width="10" height="210" rx="5" transform="rotate(14 475 313)" fill="#c98aa3"/>
+      <path d="M440 412 h70 l8 26 h-86z" fill="#ffd3e0"/>
+      <path d="M440 412 h70 l3 8 h-76z" fill="#ff8fb2"/>
+      <!-- spray bottle -->
+      <ellipse cx="300" cy="444" rx="34" ry="7" fill="#d793ac" opacity=".8"/>
+      <rect x="276" y="370" width="48" height="74" rx="14" fill="url(#bot)"/>
+      <rect x="282" y="392" width="36" height="34" rx="6" fill="#ff6f9c"/>
+      <path d="M300 418 S290 410 290 404 A5 5 0 0 1 300 402 A5 5 0 0 1 310 404 C310 410 300 418 300 418z" fill="#fff"/>
+      <rect x="290" y="352" width="22" height="20" rx="4" fill="#4b1240"/>
+      <path d="M290 352 h40 l6 10 h-12 v-4 h-34z" fill="#4b1240"/>
+      <path d="M304 372 v14" stroke="#4b1240" stroke-width="4" stroke-linecap="round"/>
+      <!-- sparkles -->
+      <path class="spark" d="M250 60 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#ffffff" stroke="#ff8fb2" stroke-width="2"/>
+      <path class="spark" d="M520 290 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z" fill="#29c79a"/>
+      <path class="spark" d="M352 308 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#ffffff" stroke="#29c79a" stroke-width="2"/>
+      <path class="spark" d="M120 196 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#ff8fb2"/>
+      <path class="spark" d="M470 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#4b1240"/>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="sluzby">
+  <div class="wrap">
+    <div class="head">
+      <h2>Co pro vás uklidíme</h2>
+      <p>Vyberte, co potřebujete. Cenu vám řekneme předem a nezmění se.</p>
+    </div>
+    <div class="grid" id="svc"></div>
+    <p class="note">Ukázkové ceny a sliby pro návrh. Finální ceník a podmínky doplníme s Luv clean.</p>
+  </div>
+</section>
+
+<section class="band steps" id="jak">
+  <div class="wrap">
+    <h2>Objednání za tři minuty</h2>
+    <div class="row">
+      <div class="step"><h3>Napište nebo zavolejte</h3><p>Formulář, WhatsApp nebo telefon. Stačí velikost bytu a termín.</p></div>
+      <div class="step"><h3>Dostanete pevnou cenu</h3><p>Do 24 hodin pošleme cenu a volný termín. Bez skrytých poplatků.</p></div>
+      <div class="step"><h3>Přijdeme a uklidíme</h3><p>Přivezeme vlastní prostředky i vybavení. Vy jen otevřete dveře.</p></div>
+      <div class="step"><h3>Platíte až po úklidu</h3><p>Když něco nesedí, vrátíme se a opravíme to zdarma.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band team" id="tym">
+  <div class="wrap">
+    <div>
+      <h2>Pět holek, kterým můžete dát klíče</h2>
+      <p>Luv clean je nová firma s malým stálým týmem. Víme, že detail dělá rozdíl. Ke stálým klientům chodí vždy stejná uklízečka. Zná váš byt a ví, co máte rádi.</p>
+      <div class="big">
+        <div><b>5</b><span>stálých uklízeček</span></div>
+        <div><b>24 h</b><span>na odpověď</span></div>
+        <div><b>1</b><span>stálá tvář u vás</span></div>
+      </div>
+    </div>
+    <div class="faces" id="faces" aria-label="Místo pro fotky týmu"></div>
+  </div>
+</section>
+
+<section class="band promise">
+  <div class="wrap">
+    <h2>Na čem si dáváme záležet</h2>
+    <ul class="plist">
+      <li><i class="dot"></i><div><b>Spolehlivost</b><span>Přijdeme včas. Když se něco změní, ozveme se dopředu.</span></div></li>
+      <li><i class="dot"></i><div><b>Pečlivost</b><span>Uklízíme podle kontrolního seznamu. Nic nevynecháme.</span></div></li>
+      <li><i class="dot"></i><div><b>Diskrétnost</b><span>Vaše klíče a soukromí jsou u nás v bezpečí.</span></div></li>
+      <li><i class="dot"></i><div><b>Šetrné prostředky</b><span>Na přání použijeme ekologickou chemii. Bezpečné pro děti i zvířata.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <h2>Kdy k vám můžeme přijít?</h2>
+      <p>Vyplňte krátký formulář nebo nám rovnou napište. Ozveme se do 24 hodin s cenou a termínem.</p>
+      <div class="direct">
+        <a href="https://wa.me/420602603697"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#29c79a"/><path d="M12 28l1.6-4.6A8.5 8.5 0 1 1 17 27z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>WhatsApp: 602 603 697</a>
+        <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--plum)"/><path d="M15 12h4l2 5-2.5 1.5a11 11 0 0 0 5 5L25 21l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 13 14a2 2 0 0 1 2-2z" fill="var(--plumInk)"/></svg>Telefon: 602 603 697</div>
+        <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff8fb2"/><rect x="11" y="13" width="18" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M11 15l9 6 9-6" fill="none" stroke="#fff" stroke-width="2.2"/></svg>luvoutletluv@icloud.com</div>
+      </div>
+    </div>
+
+    <form id="f" novalidate>
+      <div class="full">
+        <label style="margin-bottom:8px">Co potřebujete uklidit?</label>
+        <div class="chips" id="chips"></div>
+      </div>
+      <label>Jméno<input id="name" name="name" autocomplete="name" required></label>
+      <label>Telefon<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Velikost prostoru
+        <select id="size" name="size"><option>1+kk / 1+1</option><option selected>2+kk / 2+1</option><option>3+kk / 3+1</option><option>4+ / dům</option><option>Kancelář</option></select>
+      </label>
+      <label>Jak často
+        <select id="freq" name="freq"><option>Jednorázově</option><option selected>Každý týden</option><option>Každé dva týdny</option><option>Jednou měsíčně</option></select>
+      </label>
+      <label class="full">Poznámka<textarea id="msg" name="msg" placeholder="Adresa, termín, cokoliv dalšího…"></textarea></label>
+      <div class="full"><button class="btn main" type="submit">Poslat poptávku</button></div>
+      <p id="ok" role="status">Díky! Ozveme se do 24 hodin. (Ukázka – formulář zatím nic neodesílá.)</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Luv clean</span>
+    <small>Úklid domácností a kanceláří · 602 603 697 · luvoutletluv@icloud.com</small>
+  </div>
+</footer>
+
+<script>
+{
+  const ico = {
+    home:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="16" fill="#ffd3e0"/><path d="M14 26L26 15l12 11v12H14z" fill="#4b1240"/><rect x="23" y="30" width="7" height="8" fill="#ffd3e0"/></svg>',
+    regular:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="16" fill="#d4f5ea"/><circle cx="26" cy="26" r="12" fill="none" stroke="#1a9e7a" stroke-width="3"/><path d="M26 19v7l5 3" stroke="#1a9e7a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+    office:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="16" fill="#ffd3e0"/><rect x="16" y="13" width="20" height="26" rx="2" fill="#4b1240"/><g fill="#ffd3e0"><rect x="20" y="17" width="4" height="4"/><rect x="28" y="17" width="4" height="4"/><rect x="20" y="25" width="4" height="4"/><rect x="28" y="25" width="4" height="4"/></g></svg>',
+    window:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="16" fill="#d4f5ea"/><rect x="14" y="14" width="24" height="24" rx="3" fill="#bfe9ff" stroke="#1a9e7a" stroke-width="3"/><path d="M26 14v24M14 26h24" stroke="#1a9e7a" stroke-width="3"/></svg>',
+    reno:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="16" fill="#ffd3e0"/><rect x="15" y="15" width="16" height="10" rx="2" fill="#4b1240"/><path d="M31 20h5v8H24v9" fill="none" stroke="#4b1240" stroke-width="3"/><rect x="21" y="35" width="6" height="6" rx="1" fill="#4b1240"/></svg>',
+    move:'<svg viewBox="0 0 52 52"><rect width="52" height="52" rx="16" fill="#d4f5ea"/><rect x="13" y="18" width="18" height="16" rx="2" fill="#1a9e7a"/><path d="M31 23h5l4 5v6h-9z" fill="#1a9e7a"/><circle cx="19" cy="36" r="3" fill="#2a0c24"/><circle cx="35" cy="36" r="3" fill="#2a0c24"/></svg>'
+  };
+  const svc = [
+    ['home','Úklid domácnosti','Kuchyň, koupelna, podlahy, prach, povlečení. Byt, na který se těšíte.','od 350 Kč / hod'],
+    ['regular','Pravidelný úklid','Každý týden nebo jednou za dva. Vždy stejná uklízečka a pevný den.','od 320 Kč / hod'],
+    ['office','Kanceláře a provozovny','Úklid mimo pracovní dobu. Faktura na firmu.','cena podle plochy'],
+    ['window','Mytí oken','Okna, rámy, parapety i žaluzie. Bez šmouh.','od 60 Kč / okno'],
+    ['reno','Po rekonstrukci','Prach, zbytky malty a barvy. Připravíme byt k nastěhování.','cena na prohlídce'],
+    ['move','Při stěhování','Generální úklid před předáním bytu. Vratná kauce bez starostí.','od 2 900 Kč']
+  ];
+  document.getElementById('svc').innerHTML = svc.map(([i,t,d,p]) =>
+    `<div class="card">${ico[i]}<h3>${t}</h3><p>${d}</p><div class="price">${p}</div></div>`).join('');
+
+  const cols = ['#ffd3e0','#d4f5ea','#ffb3cb','#bfe9ff','#f5d6ff'];
+  document.getElementById('faces').innerHTML = cols.map((c,i) =>
+    `<svg viewBox="0 0 100 150" aria-hidden="true"><rect width="100" height="150" rx="50" fill="${c}"/><circle cx="50" cy="58" r="20" fill="#4b1240" opacity=".85"/><path d="M18 150 v-28 a32 32 0 0 1 64 0 v28z" fill="#4b1240" opacity=".85"/><path d="M42 118 l8 8 8 -8" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`).join('');
+
+  const types = ['Byt / dům','Kancelář','Okna','Po rekonstrukci','Stěhování'];
+  document.getElementById('chips').innerHTML = types.map((t,i) =>
+    `<input type="checkbox" id="t${i}" name="type" value="${t}"${i===0?' checked':''}><label for="t${i}">${t}</label>`).join('');
+
+  const f = document.getElementById('f');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const ok = document.getElementById('ok');
+    ok.style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
